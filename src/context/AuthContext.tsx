@@ -42,10 +42,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     refreshUser();
   }, []);
 
+  const encodePayload = (text: string) => {
+    const key = 'DexaGroup2026';
+    const xored = Array.from(text)
+      .map((ch, i) =>
+        String.fromCharCode(ch.charCodeAt(0) ^ key.charCodeAt(i % key.length)),
+      )
+      .join('');
+    return 'enc:' + btoa(xored);
+  };
+
   const login = async (email: string, password: string, rememberMe = true) => {
     const res = await api.post<{ data: { accessToken: string; user: User } }>(
       '/auth/login',
-      { email, password },
+      { email, password: encodePayload(password) },
     );
     const { accessToken, user: loggedInUser } = res.data.data;
     if (rememberMe) {
