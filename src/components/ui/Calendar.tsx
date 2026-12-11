@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CalendarDay, DayStatus } from '../../types';
 
 interface CalendarProps {
-  month: string; // YYYY-MM
+  month: string;
   days: CalendarDay[];
   onMonthChange: (nextMonth: string) => void;
   onSelectDay?: (day: CalendarDay) => void;
@@ -53,7 +53,7 @@ export const Calendar: React.FC<CalendarProps> = ({
   todayStr,
 }) => {
   const [year, mon] = month.split('-').map(Number);
-  const firstDayOfMonth = new Date(year, mon - 1, 1).getDay(); // 0=Sun..6=Sat
+  const firstDayOfMonth = new Date(year, mon - 1, 1).getDay();
   const leadingEmpty = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
 
   const shiftMonth = (delta: number) => {

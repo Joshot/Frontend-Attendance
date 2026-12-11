@@ -70,7 +70,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({
     { to: '/admin/karyawan', label: 'Karyawan', icon: Users },
   ];
 
-  // ================= EMPLOYEE SHELL =================
+  // Employee
   if (!isAdmin) {
     return (
       <div className="min-h-[100dvh] bg-background text-ink">
@@ -176,7 +176,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({
     );
   }
 
-  // ================= ADMIN SHELL =================
+  // Admin
   return (
     <div className="min-h-[100dvh] bg-background text-ink flex flex-col lg:flex-row">
       {isDesktop && (

@@ -260,12 +260,11 @@ export const AbsenPage: React.FC = () => {
       ? 'Check Out Sekarang'
       : 'Absensi Selesai';
 
-  // Build last 7 days ending on todayStr (WIB), oldest -> newest
   const calendarMap = new Map(
     (monthData?.calendarDays ?? []).map((d) => [d.date, d]),
   );
   const last7Days = Array.from({ length: 7 }).map((_, idx) => {
-    const offset = idx - 6; // -6 .. 0 (today)
+    const offset = idx - 6;
     const d = new Date(now.getTime() + offset * 86400000);
     const dateStr = getWibDateStr(d);
     const dayShort = d.toLocaleDateString('id-ID', {
