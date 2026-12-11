@@ -183,9 +183,7 @@ export const AbsenPage: React.FC = () => {
       formData.append('photo', photoBlob, `${type}.jpg`);
       if (note.trim()) formData.append('note', note.trim());
 
-      await api.post(`/attendance/${type}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      await api.post(`/attendance/${type}`, formData);
 
       showToast(
         type === 'check-in'
@@ -266,7 +264,7 @@ export const AbsenPage: React.FC = () => {
   const last7Days = Array.from({ length: 7 }).map((_, idx) => {
     const offset = idx - 6;
     const d = new Date(now.getTime() + offset * 86400000);
-    const dateStr = getWibDateStr(d);
+     const dateStr = getWibDateStr(d);
     const dayShort = d.toLocaleDateString('id-ID', {
       timeZone: 'Asia/Jakarta',
       weekday: 'short',

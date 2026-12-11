@@ -9,21 +9,20 @@ export const Wordmark: React.FC<WordmarkProps> = ({
   variant = 'on-light',
   size = 'md',
 }) => {
-  const sizeClass =
-    size === 'lg'
-      ? 'text-2xl md:text-3xl'
-      : size === 'sm'
-        ? 'text-sm'
-        : 'text-base';
+  const heightClass =
+    size === 'lg' ? 'h-10' : size === 'sm' ? 'h-5' : 'h-7';
 
-  const colorClass =
-    variant === 'on-red' ? 'text-[#FFFEFC]' : 'text-[#A62823]';
+  const src =
+    variant === 'on-red'
+      ? '/logo/logotulisanputih.jpg'
+      : '/logo/logotulisanmerah.jpg';
 
   return (
-    <span
-      className={`font-semibold tracking-[-0.02em] select-none ${sizeClass} ${colorClass}`}
-    >
-      Dexa Group
-    </span>
+    <img
+      src={src}
+      alt="Dexa Group"
+      className={`${heightClass} w-auto object-contain select-none`}
+      draggable={false}
+    />
   );
 };
